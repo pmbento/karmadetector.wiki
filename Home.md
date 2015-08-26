@@ -9,7 +9,7 @@
 
 The core detection procedure is implemented as an IntentService and can run scans in the background, at a determined time frequency (configured in seconds).
 
-The application creates a random 16 alphanumeric character SSID (preceded by the string "KD-") and configures a new WPA2-PSK profile with a random 60 alphanumeric character key, set as an hidden SSID network. This network will serve as the decoy network for Karma attacks detection.
+The application creates a random 16 alphanumeric character SSID (preceded by the string "KD-") and configures a new WPA2-PSK profile with a random 63 alphanumeric character key, set as an hidden SSID network. This network will serve as the decoy network for Karma attacks detection.
 Every time a scan is executed on the scheduled timeframe, the list of received SSDIs is compared to the decoy network created. If a match is found, a notification is dispatched to the device, along with details of the origin BSSID, signal level, frequency and wireless capabilities.
 
 **Note: the application removes all wifi networks that start with "KD-" and are 16 characters long.** This process is necessary to properly clean networks left behind because of a possible application crash or other non-graceful exit scenario.
